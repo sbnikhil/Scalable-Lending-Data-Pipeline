@@ -1,0 +1,16 @@
+FROM p4-hdfs
+
+COPY src/server.py /server.py
+COPY proto/lender.proto /lender.proto
+COPY src/client.py /client.py
+COPY data/xhdma-wi-2021.parquet /hdma-wi-2021.parquet
+
+RUN pip install grpcio-tools==1.70.0 grpcio==1.70.0 protobuf==5.29.3 mysql-connector-python pandas==2.2.3 pyarrow==17.0.0 requests==2.31.0 --break-system-packages
+
+RUN python3 -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. lender.proto
+
+CMD export CLASSPATH=`$HADOOP_HOME/bin/hdfs classpath --glob` && \
+    python3 server.py
+
+
+
