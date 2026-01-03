@@ -1,4 +1,4 @@
-# Scalable-Lending-Data-Pipeline
+# Scalable Lending Data Pipeline
 This project implements a distributed data pipeline that orchestrates data movement between a relational database (MySQL) and a distributed file system (HDFS). The system features a gRPC server that performs ETL (Extract, Transform, Load) operations, manages metadata via the WebHDFS API, and provides optimized analytical queries with built-in fault tolerance.
 
 ## System Architecture
